@@ -3,7 +3,7 @@ name = "sigmaos-component"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
-license = "MIT OR Apache-2.0"
+license = "GPL-3.0-or-later"
 description = "SigmaOS component following engineering principles"
 
 [dependencies]
