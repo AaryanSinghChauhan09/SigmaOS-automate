@@ -11,6 +11,7 @@
 
 #![forbid(unsafe_code)]
 
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fmt;
 
@@ -24,6 +25,7 @@ pub enum AutomateError {
     ActionExecutionFailed(String),
     CircularDependency(String),
     DuplicateRule(String),
+    Io(String),
 }
 
 impl fmt::Display for AutomateError {
@@ -37,6 +39,7 @@ impl fmt::Display for AutomateError {
             Self::ActionExecutionFailed(msg) => write!(f, "action execution failed: {msg}"),
             Self::CircularDependency(msg) => write!(f, "circular trigger loop detected: {msg}"),
             Self::DuplicateRule(r) => write!(f, "rule '{r}' already registered"),
+            Self::Io(m) => write!(f, "io error: {m}"),
         }
     }
 }
@@ -45,7 +48,7 @@ impl std::error::Error for AutomateError {}
 
 // ── Triggers and Actions ─────────────────────────────────────────────────────
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Trigger {
     Startup,
     FileModified(String),
@@ -53,14 +56,14 @@ pub enum Trigger {
     CustomEvent(String),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Action {
     RunCommand { command: String, args: Vec<String> },
     DesktopNotification { title: String, body: String },
     SetEnvironment { key: String, value: String },
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AutomationRule {
     pub name: String,
     pub priority: i32, // -100 to +100
@@ -99,7 +102,7 @@ impl AutomationRule {
 
 // ── Automation Engine ────────────────────────────────────────────────────────
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Serialize, Deserialize)]
 pub struct AutomateEngine {
     rules: HashMap<String, AutomationRule>,
     execution_history: Vec<String>,
@@ -138,6 +141,24 @@ impl AutomateEngine {
             executed_rule_names.push(r.name.clone());
         }
         executed_rule_names
+    }
+
+    /// Iterate registered rules.
+    pub fn rules(&self) -> impl Iterator<Item = &AutomationRule> {
+        self.rules.values()
+    }
+
+    /// Persist engine state as JSON.
+    pub fn save_to(&self, path: impl AsRef<std::path::Path>) -> Result<(), AutomateError> {
+        let data =
+            serde_json::to_string_pretty(self).map_err(|e| AutomateError::Io(e.to_string()))?;
+        std::fs::write(path, data).map_err(|e| AutomateError::Io(e.to_string()))
+    }
+
+    /// Load persisted engine; missing/corrupt file yields empty engine.
+    pub fn load_from(path: impl AsRef<std::path::Path>) -> Result<Self, AutomateError> {
+        let data = std::fs::read_to_string(path).map_err(|e| AutomateError::Io(e.to_string()))?;
+        serde_json::from_str(&data).map_err(|e| AutomateError::Io(e.to_string()))
     }
 
     pub fn history(&self) -> &[String] {
