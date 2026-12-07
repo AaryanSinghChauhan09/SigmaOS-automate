@@ -30,7 +30,9 @@ impl fmt::Display for AutomateError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::EmptyRuleName => write!(f, "rule name cannot be empty"),
-            Self::InvalidPriority(p) => write!(f, "priority {p} outside allowed range (-100..=100)"),
+            Self::InvalidPriority(p) => {
+                write!(f, "priority {p} outside allowed range (-100..=100)")
+            }
             Self::TriggerNotFound(t) => write!(f, "trigger '{t}' not recognized"),
             Self::ActionExecutionFailed(msg) => write!(f, "action execution failed: {msg}"),
             Self::CircularDependency(msg) => write!(f, "circular trigger loop detected: {msg}"),
@@ -118,7 +120,8 @@ impl AutomateEngine {
 
     pub fn trigger_event(&mut self, event: &Trigger) -> Vec<String> {
         // Collect matching rules sorted by priority descending
-        let mut matching: Vec<&AutomationRule> = self.rules
+        let mut matching: Vec<&AutomationRule> = self
+            .rules
             .values()
             .filter(|r| r.enabled && &r.trigger == event)
             .collect();
@@ -127,7 +130,11 @@ impl AutomateEngine {
 
         let mut executed_rule_names = Vec::new();
         for r in matching {
-            self.execution_history.push(format!("Executed rule '{}' with {} action(s)", r.name, r.actions.len()));
+            self.execution_history.push(format!(
+                "Executed rule '{}' with {} action(s)",
+                r.name,
+                r.actions.len()
+            ));
             executed_rule_names.push(r.name.clone());
         }
         executed_rule_names
@@ -186,11 +193,23 @@ mod tests {
     fn engine_executes_in_priority_order() {
         // Arrange
         let mut engine = AutomateEngine::new();
-        let mut low = AutomationRule::new("low-priority", Trigger::Startup).unwrap().with_priority(-10).unwrap();
-        low.add_action(Action::DesktopNotification { title: "Low".into(), body: "Low".into() });
+        let mut low = AutomationRule::new("low-priority", Trigger::Startup)
+            .unwrap()
+            .with_priority(-10)
+            .unwrap();
+        low.add_action(Action::DesktopNotification {
+            title: "Low".into(),
+            body: "Low".into(),
+        });
 
-        let mut high = AutomationRule::new("high-priority", Trigger::Startup).unwrap().with_priority(90).unwrap();
-        high.add_action(Action::DesktopNotification { title: "High".into(), body: "High".into() });
+        let mut high = AutomationRule::new("high-priority", Trigger::Startup)
+            .unwrap()
+            .with_priority(90)
+            .unwrap();
+        high.add_action(Action::DesktopNotification {
+            title: "High".into(),
+            body: "High".into(),
+        });
 
         engine.register_rule(low).unwrap();
         engine.register_rule(high).unwrap();
@@ -207,7 +226,9 @@ mod tests {
     fn disabled_rules_are_skipped() {
         // Arrange
         let mut engine = AutomateEngine::new();
-        let mut rule = AutomationRule::new("disabled-task", Trigger::CustomEvent("user-login".into())).unwrap();
+        let mut rule =
+            AutomationRule::new("disabled-task", Trigger::CustomEvent("user-login".into()))
+                .unwrap();
         rule.enabled = false;
         engine.register_rule(rule).unwrap();
 
