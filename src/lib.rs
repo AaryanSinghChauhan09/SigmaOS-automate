@@ -126,7 +126,7 @@ impl AutomateEngine {
             .filter(|r| r.enabled && &r.trigger == event)
             .collect();
 
-        matching.sort_by(|a, b| b.priority.cmp(&a.priority));
+        matching.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         let mut executed_rule_names = Vec::new();
         for r in matching {
