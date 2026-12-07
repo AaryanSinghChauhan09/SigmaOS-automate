@@ -1,10 +1,10 @@
 [package]
-name = "sigmaos-component"
+name = "sigmaos-automate"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
 license = "GPL-3.0-or-later"
-description = "SigmaOS component following engineering principles"
+description = "Task automation engine (hooks, rules, schedules)"
 
 [dependencies]
 anyhow = "1.0"

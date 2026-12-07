@@ -180,7 +180,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "sigmaos-component"
+name = "sigmaos-automate"
 version = "0.1.0"
 dependencies = [
  "anyhow",
