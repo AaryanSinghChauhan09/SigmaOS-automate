@@ -7,12 +7,7 @@ license = "GPL-3.0-or-later"
 description = "Task automation engine (hooks, rules, schedules)"
 
 [dependencies]
-anyhow = "1.0"
-thiserror = "1.0"
-log = "0.4"
-env_logger = "0.10"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1"
-toml = "0.8"
 
 [dev-dependencies]
