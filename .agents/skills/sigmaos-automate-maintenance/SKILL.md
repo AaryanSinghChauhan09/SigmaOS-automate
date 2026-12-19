@@ -1,6 +1,6 @@
 ---
 name: sigmaos-automate-maintenance
-description: Maintain SigmaOS-automate (system): Task automation engine (hooks, rules, schedules)
+description: "Maintain SigmaOS-automate (system): Task automation engine (hooks, rules, schedules)"
 ---
 
 # SigmaOS-automate Maintenance & Parity Skill
