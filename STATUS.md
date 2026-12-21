@@ -62,3 +62,16 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Standardize `--json` + human CLI output, deterministic exit codes, and streaming zero-alloc I/O (ripgrep/git-cliff pattern).
 2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
 3. Publish shell completions, manpages, and clean `wiki/` documentation.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** systemd timer bridge and inotify hooks
+- **Test evidence:** 6 unit tests passing with cargo test --offline
+- Declared next milestone: systemd timer bridge and inotify hooks
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
