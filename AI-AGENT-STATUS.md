@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~699 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(skill): sync skills/ mirror with filled .agents status (2026-12-21)
+- **Last commit:** docs: replace generic wiki overview with real component description (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
