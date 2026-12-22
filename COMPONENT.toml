@@ -8,6 +8,10 @@ tier = 5
 contract_version = "1.0.0"
 principles = ["DRY", "KISS", "SOLID", "Arrange-Act-Assert", "Pristine-Sources"]
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "Implemented"
 test_evidence = "6 unit tests passing with cargo test --offline"
