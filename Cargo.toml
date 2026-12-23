@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-automate"
 description = "Task automation engine (hooks, rules, schedules)"
 
 [dependencies]
