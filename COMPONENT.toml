@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-automate"
 description = "Task automation engine (hooks, rules, schedules)"
+language = "rust"
 license = "GPL-3.0-or-later"
 version = "0.1.0"
 tier = 5
