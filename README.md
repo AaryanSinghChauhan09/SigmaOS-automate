@@ -63,4 +63,4 @@ rather than hand-editing._
 
 ## Depends on
 
-- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — declared dependency
+- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
